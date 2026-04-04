@@ -109,8 +109,8 @@ const Cart: React.FC = () => {
             ))}
           </div>
 
-          <div className="cart-summary">
-            <div className="summary-card premium-card animate-on-scroll">
+          <div >
+            <div>
               <h3 className="premium-text-glow">Order Summary</h3>
               <div className="summary-row premium-summary-row">
                 <span className="premium-text">Subtotal ({cart.length} items)</span>
