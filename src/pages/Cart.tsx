@@ -42,7 +42,7 @@ const Cart: React.FC = () => {
   const shipping = subtotal > 50 ? 0 : 9.99; // Free shipping over $50
   const total = subtotal + tax + shipping;
 
-  if (cart.length === 0) {
+  if (cart?.length === 0) {
     return (
       <div className="cart-page premium-page">
         <div className="empty-cart premium-card">
