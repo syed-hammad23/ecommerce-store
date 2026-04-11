@@ -42,7 +42,7 @@ const Cart: React.FC = () => {
   const shipping = subtotal > 50 ? 0 : 9.99; // Free shipping over $50
   const total = subtotal + tax + shipping;
 
-  if (cart.length === 0) {
+  if (cart?.length === 0) {
     return (
       <div className="cart-page premium-page">
         <div className="empty-cart premium-card">
@@ -109,8 +109,8 @@ const Cart: React.FC = () => {
             ))}
           </div>
 
-          <div className="cart-summary">
-            <div className="summary-card premium-card animate-on-scroll">
+          <div >
+            <div>
               <h3 className="premium-text-glow">Order Summary</h3>
               <div className="summary-row premium-summary-row">
                 <span className="premium-text">Subtotal ({cart.length} items)</span>
