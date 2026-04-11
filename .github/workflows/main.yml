@@ -1,0 +1,55 @@
+name: React CI/CD Pipeline
+
+on:
+  pull_request:
+    branches:
+      - master
+    types:
+      - closed
+
+jobs:
+  build-and-deploy:
+    # ✅ Run ONLY if:
+    # 1. PR is merged
+    # 2. Source branch is 'dev'
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'dev'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # 4. Run tests
+      - name: Run Tests
+        run: npm test -- --watchAll=false
+
+      # 5. Build app
+      - name: Build App
+        run: npm run build
+
+      # 6. Upload artifact
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: build
+
+      # 7. Deploy (GitHub Pages example)
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
